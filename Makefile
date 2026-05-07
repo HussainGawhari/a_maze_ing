@@ -7,6 +7,7 @@ PIP := $(VENV)/bin/pip
 help:
 	@echo "Available commands:"
 	@echo "  venv         - Create virtual environment"
+	@echo "  activate       - source venv/bin/activate"
 	@echo "  install      - Install dependencies"
 	@echo "  run          - Run the amazing script"
 	@echo "  debug        - Run the script with pdb debugger"
@@ -19,13 +20,13 @@ venv:
 	[ -d $(VENV) ] || python3 -m venv $(VENV)
 	$(PIP) install --upgrade pip
 
-install: venv
+install:
 	$(PIP) install -e ".[dev]"
 
-run: install
+run:
 	$(PYTHON) a_maze_ing.py config.txt
 
-debug: install
+debug:
 	$(PYTHON) -m pdb a_maze_ing.py config.txt
 
 clean:

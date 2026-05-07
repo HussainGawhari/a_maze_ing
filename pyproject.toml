@@ -23,5 +23,6 @@ where = ["src"]
 [project.optional-dependencies]
 dev = [
     "flake8",
-    "mypy"
+    "mypy",
+    "build"
 ]
